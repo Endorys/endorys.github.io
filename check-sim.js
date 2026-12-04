@@ -1,4 +1,4 @@
-const sl = document.getElementById("sl");
+﻿const sl = document.getElementById("sl");
 const rad = document.getElementById("rad");
 const gap = document.getElementById("gap");
 const cv = document.getElementById("cv");
@@ -30,7 +30,8 @@ function draw() {
   const pass = cqi >= 0.65;
 
   document.getElementById("sl-v").textContent = (q * 6).toFixed(1) + " mm";
-  document.getElementById("rad-v").textContent = R + " mm" + (R >= 120 ? " (Near-Planar)" : " (Curved)");
+  const regime = R <= 18 ? "Pediatric / Digit" : R <= 30 ? "Carotid / Wrist" : R <= 50 ? "Forearm / Thyroid" : R <= 75 ? "Breast / Shoulder" : R <= 100 ? "Calf / Thigh" : R <= 125 ? "Subcostal / Flank" : R <= 145 ? "Adult Abdomen" : "Near-Planar Chest";
+  document.getElementById("rad-v").textContent = R + " mm (" + regime + ")";
   document.getElementById("gap-v").textContent = g + " \u03bcm";
   document.getElementById("z-val").textContent = zEff.toFixed(2) + " MRayl";
   document.getElementById("v1").textContent = r.toFixed(2) + " kPa";
