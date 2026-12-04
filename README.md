@@ -1,4 +1,4 @@
-# Endorys research website
+﻿# Endorys research website
 
 The public website for Endorys, an independent research and technology venture with selectively open documentation and reproducibility tools, founded by Sadhu Shobab Bollipo in Bengaluru, India. The programme investigates controlled acoustic measurement, conformal sensing and calibrated analysis.
 
@@ -35,4 +35,4 @@ No analytics, account system or submission backend is intentionally implemented 
 
 ## Contact
 
-For independent protocol review, laboratory collaboration or a defined engineering enquiry: sadhu.shobab@gmail.com. Begin with a non-confidential description. An enquiry does not itself create an NDA, partnership or commercial agreement.
+For independent protocol review, laboratory collaboration or a defined engineering enquiry: sadhu@endorys.com. Begin with a non-confidential description. An enquiry does not itself create an NDA, partnership or commercial agreement.

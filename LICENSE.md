@@ -6,7 +6,7 @@ Clarified 6 November 2026. This notice applies to the Endorys/endorys.github.io 
 
 Copyright 2026 Sadhu Shobab Bollipo, to the extent copyright applies and the relevant rights are held. Original website HTML, CSS, JavaScript, SVG illustration source and text are reserved unless a file or component carries an explicit separate licence. No blanket open-source or Creative Commons licence is granted to this website repository by this notice.
 
-Normal browsing and linking are welcome. GitHub's applicable terms permit viewing and forking a public repository. Those permissions do not themselves grant unrestricted commercial reuse of every asset. For reuse beyond existing permissions, contact sadhu.shobab@gmail.com with the specific material and intended use.
+Normal browsing and linking are welcome. GitHub's applicable terms permit viewing and forking a public repository. Those permissions do not themselves grant unrestricted commercial reuse of every asset. For reuse beyond existing permissions, contact sadhu@endorys.com with the specific material and intended use.
 
 ## Existing research material
 
@@ -37,5 +37,5 @@ Copyright (c) 2026 Sadhu Shobab Bollipo trading as Endorys (UDYAM-KR-03-0786660)
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://apache.org
 
 EXPLICIT HARDWARE AND SYSTEM PATENT RESERVATION (IN 202641134091):
-Notwithstanding Section 3 of the Apache License, Version 2.0, no express or implied license is granted under any patent claims covering physical conformable ultrasound transducer arrays, segmented living-hinge carrier substrates, impedance-matched solid hydrogel or pressure-regulated assisted-coupling interfaces, or closed-loop hardware switching apparatus claimed in Indian Patent Application No. 202641134091 and its international PCT or national phase counterparts. Commercial hardware or clinical SaMD licensing inquiries: sadhu.shobab@gmail.com | https://endorys.com
+Notwithstanding Section 3 of the Apache License, Version 2.0, no express or implied license is granted under any patent claims covering physical conformable ultrasound transducer arrays, segmented living-hinge carrier substrates, impedance-matched solid hydrogel or pressure-regulated assisted-coupling interfaces, or closed-loop hardware switching apparatus claimed in Indian Patent Application No. 202641134091 and its international PCT or national phase counterparts. Commercial hardware or clinical SaMD licensing inquiries: sadhu@endorys.com | https://endorys.com
 
