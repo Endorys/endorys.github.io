@@ -1,4 +1,4 @@
-# Endorys website rights and licence scope
+﻿# Endorys website rights and licence scope
 
 Clarified 6 November 2026. This notice applies to the Endorys/endorys.github.io website repository. It does not replace licences granted in Endorys/platform or withdraw any earlier valid permission.
 
@@ -32,7 +32,7 @@ All showcased product visuals are concept illustrations, not prototypes or measu
 Endorys uses [selective openness](https://github.com/Endorys/platform/blob/main/OPENNESS.md): selected research is public under explicit terms; future commercial engineering is reviewed separately before release. This is a publication policy, not a restriction on reuse already permitted by an applicable licence.
 
 Apache License, Version 2.0 (Apache-2.0)
-Copyright (c) 2026 Sadhu Shobab Bollipo trading as M/s Endorys (UDYAM-KR-03-0786660)
+Copyright (c) 2026 Sadhu Shobab Bollipo trading as Endorys (UDYAM-KR-03-0786660)
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://apache.org
 
