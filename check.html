@@ -23,7 +23,7 @@
 .audit-out{margin-top:1rem;padding:.9rem;border-radius:8px;background:#f8fafc;border:1px solid #cbd8de;font-size:.92rem}
 .roi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-top:1rem}
 .roi-card{border:1px solid #d5e6e6;border-radius:10px;padding:1rem;background:#fbfdfd}
-</style>  <link rel="stylesheet" href="endorys-palette.css">
+.split-console{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin-top:.5rem}.console-pane{background:#0B192C;border:1px solid #1E3A5F;border-radius:12px;padding:1rem;color:#F8FAFC}.console-pane.baseline{border-top:3px solid #F59E0B}.console-pane.endorys{border-top:3px solid #00D4FF}.pane-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.65rem;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.badge-warn{background:rgba(245,158,11,.16);color:#FBBF24;border:1px solid rgba(251,191,36,.35);padding:.2rem .55rem;border-radius:999px;font-size:.75rem}.badge-ok{background:rgba(0,212,255,.15);color:#38BDF8;border:1px solid rgba(56,189,248,.35);padding:.2rem .55rem;border-radius:999px;font-size:.75rem}.pane-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.75rem;text-align:center}.pm-box{background:rgba(15,23,42,.75);border:1px solid #1E3A5F;border-radius:8px;padding:.5rem}.pm-lbl{font-size:.72rem;color:#94A3B8;margin-bottom:.15rem}.pm-val{font-size:1rem;font-weight:700;color:#F8FAFC}</style>  <link rel="stylesheet" href="endorys-palette.css">
 </head><body><a class="skip-link" href="#main">Skip to content</a>
 <header class="header"><div class="shell header-inner"><a href="index.html" class="brand" aria-label="Endorys home"><img src="endorys-icon.png" alt="" width="36" height="36"><span>ENDORYS&trade;</span></a>
 <button class="menu-button" aria-expanded="false" aria-controls="primary-navigation">Menu <span aria-hidden="true">+</span></button>
@@ -37,8 +37,8 @@
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem">
     <h2 style="margin:0">1. Multi-Parameter Curved Surface Coupling Simulator (1.7 MHz)</h2>
     <div>
-      <button class="btn-sim alt" onclick="preset('unassisted')">Preset: Unassisted Handheld</button>
-      <button class="btn-sim" onclick="preset('assisted')">Preset: ENDORYS&trade; Assisted</button>
+      <button class="btn-sim alt" onclick="preset('unassisted')">Stress Test: Sharp Curvature + Air Gap</button>
+      <button class="btn-sim" onclick="preset('assisted')">Optimal: Conformal Assisted Coupling Assisted</button>
     </div>
   </div>
   <div class="ctrl-grid">
@@ -48,20 +48,20 @@
     </div>
     <div class="ctrl-box">
       <div class="ctrl-head"><span>Surface Curvature Radius (R)</span><span id="rad-v">45 mm (Curved)</span></div>
-      <input type="range" id="rad" min="30" max="150" value="45" oninput="draw()">
+      <input type="range" id="rad" min="12" max="160" value="45" oninput="draw()">
     </div>
     <div class="ctrl-box">
       <div class="ctrl-head"><span>Interfacial Air-Gap Void</span><span id="gap-v">2 &mu;m</span></div>
       <input type="range" id="gap" min="0" max="40" value="2" oninput="draw()">
     </div>
   </div>
-  <canvas id="cv" class="sim-canvas" width="900" height="250"></canvas>
+  <div class="split-console"><div class="console-pane baseline"><div class="pane-top"><span>A. Conventional Rigid Probe (Unassisted)</span><span class="badge-warn" id="base-status">AIR-GAP DRIFT</span></div><canvas id="cv-base" class="sim-canvas" width="440" height="220"></canvas><div class="pane-metrics"><div class="pm-box"><div class="pm-lbl">Boundary (3.8 &mu;s)</div><div class="pm-val" id="base-v1">8.45 kPa</div></div><div class="pm-box"><div class="pm-lbl">Target Echo (16.0 &mu;s)</div><div class="pm-val" id="base-v2">1.32 kPa</div></div><div class="pm-box"><div class="pm-lbl">Baseline CQI</div><div class="pm-val" id="base-cqi" style="color:#FBBF24">0.24</div></div></div></div><div class="console-pane endorys"><div class="pane-top"><span>B. ENDORYS&trade; Conformal Matrix (Assisted)</span><span class="badge-ok" id="v3">ACCEPTED</span></div><canvas id="cv" class="sim-canvas" width="440" height="220"></canvas><div class="pane-metrics"><div class="pm-box"><div class="pm-lbl">Boundary (3.8 &mu;s)</div><div class="pm-val" id="v1">1.80 kPa</div></div><div class="pm-box"><div class="pm-lbl">Target Echo (16.0 &mu;s)</div><div class="pm-val" id="v2">4.27 kPa</div></div><div class="pm-box"><div class="pm-lbl">ENDORYS&trade; CQI</div><div class="pm-val" id="cqi-val" style="color:#38BDF8">0.84</div></div></div></div></div>
   <div class="kpi-grid">
     <div class="kpi-box"><div class="kpi-label">Effective Interface Z</div><div class="kpi-val" id="z-val">1.49 MRayl</div></div>
-    <div class="kpi-box"><div class="kpi-label">Boundary Reflection (3.8 &mu;s)</div><div class="kpi-val" id="v1">1.80 kPa</div></div>
-    <div class="kpi-box"><div class="kpi-label">Subsurface Echo (16.0 &mu;s)</div><div class="kpi-val" id="v2">4.27 kPa</div></div>
-    <div class="kpi-box"><div class="kpi-label">CQI Score (0.00&ndash;1.00)</div><div class="kpi-val" id="cqi-val">0.84</div></div>
-    <div class="kpi-box"><div class="kpi-label">ENDORYS&trade; Gate Status</div><div class="kpi-val pass" id="v3">ACCEPTED</div></div>
+    <div class="kpi-box"><div class="kpi-label">Boundary Ringing Suppression</div><div class="kpi-val pass" id="supp-val">-13.4 dB</div></div>
+    <div class="kpi-box"><div class="kpi-label">Target SNR Gain vs. Rigid</div><div class="kpi-val pass" id="snr-gain">+10.2 dB</div></div>
+    <div class="kpi-box"><div class="kpi-label">Acquisition Gate (CQI &ge; 0.65)</div><div class="kpi-val pass" id="gate-banner">LOCKED &middot; VALID</div></div>
+    <div class="kpi-box"><div class="kpi-label">Curvature Regimes</div><div class="kpi-val">8 (12&ndash;160 mm)</div></div>
   </div>
 </div>
 
