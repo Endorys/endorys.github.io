@@ -1,0 +1,165 @@
+﻿/* Endorys Clinical Hybrid Palette — Alabaster (#F8FAFC) + Deep Acoustic Navy (#0B192C) + Sonar Cyan (#0284C7 / #00D4FF) + Acoustic Amber (#F59E0B) */
+:root {
+  --ink: #0F172A;
+  --navy: #0B192C;
+  --teal: #0284C7;
+  --mint: #00D4FF;
+  --muted: #334155;
+  --surface: #F1F5F9;
+  --paper: #F8FAFC;
+  --line: #E2E8F0;
+  --white: #FFFFFF;
+  --amber: #F59E0B;
+  --coral: #EF4444;
+  --emerald: #059669;
+}
+
+body {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+.header, .site-header {
+  background: rgba(248, 250, 252, 0.96) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.brand-dot, em, .home-hero h1 em {
+  color: var(--teal) !important;
+}
+
+.header nav > a:hover,
+.header nav > a[aria-current="page"],
+.header nav > a[aria-current="location"] {
+  color: var(--teal) !important;
+}
+
+.header nav > a[aria-current="page"]:not(.nav-contact):after {
+  background: var(--teal) !important;
+}
+
+.header nav .nav-contact, .nav-cta, .button-dark {
+  background: var(--navy) !important;
+  color: #FFFFFF !important;
+  border-color: var(--navy) !important;
+}
+
+.header nav .nav-contact:hover, .nav-cta:hover, .button-dark:hover {
+  background: var(--teal) !important;
+  border-color: var(--teal) !important;
+}
+
+.home-hero {
+  background: radial-gradient(circle at 85% 20%, rgba(2, 132, 199, 0.08), transparent 55%),
+              linear-gradient(120deg, #FFFFFF 15%, #F1F5F9 100%) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.eyebrow, .eyebrow.dark, .component-number {
+  color: var(--teal) !important;
+}
+
+.status-dot {
+  background: var(--emerald) !important;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
+}
+
+.text-link {
+  color: var(--teal) !important;
+}
+
+/* Semantic Card Accents: Amber top bar for Measurement Challenge vs. Sonar Cyan top bar for Platform Layers */
+.component-row article {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--teal);
+  border-radius: 8px;
+  padding: 24px 24px 26px;
+  box-shadow: 0 4px 16px rgba(11, 25, 44, 0.04);
+}
+
+.platform-section:first-of-type .component-row article {
+  border-top-color: var(--amber);
+}
+
+.component-row .number {
+  color: var(--teal) !important;
+  font-weight: 700;
+}
+
+.platform-section:first-of-type .component-row .number {
+  color: #D97706 !important;
+}
+
+/* Dark Acoustic Ultrasound Console Treatment for E001 Milestone Panel, CTA & Simulator Canvas */
+.research-feature {
+  background: var(--surface) !important;
+  border-block: 1px solid var(--line) !important;
+}
+
+.milestone-panel {
+  background: var(--navy) !important;
+  border: 1px solid #1E3A5F !important;
+  color: #F8FAFC !important;
+  box-shadow: 0 18px 40px rgba(11, 25, 44, 0.16);
+}
+
+.milestone-panel h3 {
+  color: #FFFFFF !important;
+}
+
+.milestone-panel li {
+  color: #E2E8F0 !important;
+  border-top-color: #1E3A5F !important;
+}
+
+.milestone-panel li span {
+  color: var(--mint) !important;
+  font-weight: 700;
+}
+
+.milestone-panel > p {
+  color: #94A3B8 !important;
+}
+
+.tag {
+  background: rgba(0, 212, 255, 0.14) !important;
+  color: #38BDF8 !important;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.tag-muted {
+  background: rgba(245, 158, 11, 0.15) !important;
+  color: #FBBF24 !important;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.cta, .contact-panel, .evidence-section {
+  background: linear-gradient(135deg, #0B192C 0%, #102A43 100%) !important;
+}
+
+.cta .eyebrow, .contact-panel .eyebrow {
+  color: var(--mint) !important;
+}
+
+.button-light, .mint {
+  background: var(--mint) !important;
+  color: var(--navy) !important;
+  font-weight: 700;
+}
+
+.button-light:hover, .mint:hover {
+  background: #38BDF8 !important;
+}
+
+canvas#sim, canvas {
+  background: #0B192C !important;
+  border: 1px solid #1E3A5F !important;
+  border-radius: 8px;
+}
+
+.footer {
+  background: #FFFFFF !important;
+  border-top: 1px solid var(--line);
+}

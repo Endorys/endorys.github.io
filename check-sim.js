@@ -50,20 +50,20 @@ function draw() {
   document.getElementById("time-saved").textContent = "+" + saved.toFixed(1) + " hrs";
 
   cx.clearRect(0, 0, 900, 250);
-  cx.fillStyle = "rgba(185,28,28,0.06)";
+  cx.fillStyle = "rgba(245,158,11,0.16)";
   cx.fillRect(110, 12, 95, 212);
-  cx.fillStyle = "rgba(4,120,87,0.07)";
+  cx.fillStyle = "rgba(0,212,255,0.14)";
   cx.fillRect(510, 12, 115, 212);
-  cx.fillStyle = "#64748b";
+  cx.fillStyle = "#94A3B8";
   cx.font = "12px sans-serif";
   cx.fillText("Boundary Gate (3.8 us)", 114, 28);
   cx.fillText("Target SoS Gate (16.0 us)", 514, 28);
-  cx.strokeStyle = "#cbd5e1";
+  cx.strokeStyle = "#1E3A5F";
   cx.beginPath();
   cx.moveTo(0, 125);
   cx.lineTo(900, 125);
   cx.stroke();
-  cx.strokeStyle = pass ? "#002c3c" : "#b91c1c";
+  cx.strokeStyle = pass ? "#00D4FF" : "#F59E0B";
   cx.lineWidth = 2.2;
   cx.beginPath();
   for (let x = 0; x < 900; x++) {
