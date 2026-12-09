@@ -1,11 +1,11 @@
-# Endorys (ENDORYS™)
+# M/s Endorys (ENDORYS™)
 
-> Bengaluru-based medical-device and acoustic metrology research initiative developing conformable quantitative ultrasound architectures, impedance-matched acoustic coupling (~1.50 MRayl), and closed-loop Coupling Quality Index (CQI) gating for repeatable tissue and non-destructive testing (NDT) measurements.
+> Bengaluru-based medical-device and acoustic metrology research enterprise developing conformable quantitative ultrasound architectures, impedance-matched acoustic coupling (~1.50 MRayl), and closed-loop Coupling Quality Index (CQI) gating for repeatable tissue and non-destructive testing (NDT) measurements.
 
 ## Core Identifiers & Intellectual Property
 - **Legal Entity:** M/s Endorys (Micro Enterprise, Udyam Registration: `UDYAM-KR-03-0786660`, Bengaluru, Karnataka, India)
 - **Founder & Principal Inventor:** Sadhu Shobab Bollipo — ORCID: `0009-0006-7846-7884` (`https://orcid.org`)
-- **Patent Status:** Patent Pending — Indian Patent Application No. `202641134091` (Priority Date: 07 November 2026; Complete Specification with 15 Claims & 5 Formal Drawing Sheets filed 08 December 2026 under C.B.R. No. `102370`; Early Publication & Expedited Examination requested under C.B.R. Nos. `102433` and `102505`)
+- **Patent Status:** Patent Pending — Indian Patent Application No. `202641134091` (Priority Date: 07 November 2026; 15-Claim Complete Specification & 5 Formal Drawing Sheets filed 08 December 2026 under C.B.R. No. `102370`; Early Publication & Expedited Examination requested under C.B.R. Nos. `102433` and `102505`)
 - **Open-Science Benchmark Archive:** Zenodo DOI `10.5281/zenodo.24555614` (`https://doi.org`)
 - **Open-Source Reference Repository:** GitHub `Endorys/platform` (`https://github.com`) — Apache-2.0 software / CC-BY-4.0 docs; hardware & closed-loop CQI gating patent rights reserved
 
@@ -14,7 +14,7 @@
 - **Interactive CQI Simulator:** `https://endorys.com` — Multi-parameter 1.7 MHz curved-surface acoustic coupling simulator, Clinical Repeatability (CV%) ROI estimator, and client-side CSV waveform auditor.
 - **Technology:** `https://endorys.com` — Conformal sensing geometry, coupling drift suppression, and path qualification methodology.
 - **Applications:** `https://endorys.com` — Quantitative tissue characterization and curved-surface industrial non-destructive testing (NDT) research tracks.
-- **Research & Development:** `https://endorys.com` — Validation roadmap, Phase 1 physical phantom protocol, and open-science transparency milestones.
-- **Research Library:** `https://endorys.com` — Twelve structured research workstreams, Protocol E001 validation gates, and selective openness policy.
+- **Research & Development:** `https://endorys.com` — Validation roadmap, Phase 1 physical phantom protocol, and December 2026 IP milestones.
+- **Research Library:** `https://endorys.com` — Twelve structured research workstreams, Protocol E001 v0.1.2 toolkit, and selective openness policy.
 - **Venture Overview:** `https://endorys.com` — Governance, IP posture, and collaboration framework.
 - **About & Contact:** `https://endorys.com` and `https://endorys.com` — Principal investigator background and research/licensing inquiry channels.
