@@ -1,4 +1,4 @@
-const menu=document.querySelector('.menu-button');
+﻿const menu=document.querySelector('.menu-button');
 const navigation=document.querySelector('#primary-navigation');
 if(menu&&navigation){
  const header=menu.closest('header');
