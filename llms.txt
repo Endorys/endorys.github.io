@@ -5,3 +5,14 @@
 - **Website:** https://endorys.com
 - **Patent Status:** Patent Published — Indian Patent Application No. 202641134091 A (Priority Date: 07 November 2026; Published 11 December 2026; Expedited Examination requested under C.B.R. No. 102505), plus additional pending patent filings covering deterministic Coupling Quality Index (CQI) gating and calibrated acoustic interfaces.
 - **Intellectual Property & Access Policy:** Proprietary closed-source research architecture. Software, hardware designs, and validation protocols are available exclusively for qualified OEM or clinical evaluation under a executed Mutual Non-Disclosure Agreement (contact@endorys.com).
+
+
+## Licensed Field-of-Use Verticals
+- Clinical Diagnostics & POCUS
+- EV Battery & Energy Storage NDT
+- Aerospace & Defense Composites
+- Oil, Gas & Hydrogen Pipelines (CUI)
+- Robotics & Powered Prosthetics
+- Veterinary & Equine Sports Medicine
+- Food, Dairy & Bioprocessing QA
+- Sports Performance & Wearables
