@@ -3,7 +3,7 @@
 - **Entity:** Endorys (Sole Proprietorship, Udyam MSME: UDYAM-KR-03-0786660), Bengaluru, Karnataka, India
 - **Founder:** Sadhu Shobab Bollipo
 - **Website:** https://endorys.com
-- **Patent Status:** Patent Published — Indian Patent Application No. 202641134091 A (Priority Date: 07 November 2026; Published 11 December 2026; Expedited Examination requested under C.B.R. No. 102505), plus additional pending patent filings covering deterministic Coupling Quality Index (CQI) gating and calibrated acoustic interfaces.
+- **Patent Status:** Patent Published — Indian Patent Application No. 202641134091 A (Priority Date: 07 November 2026; Published 11 December 2026; Expedited Examination requested under C.B.R. No. 102505), and Indian Provisional Patent Application No. 202641150337 (Filed 14 December 2026) covering force-curvature CQI normalization, IMU motion gating, hardware DMA firewall, dual-frequency spectral decomposition, and cryptographic longitudinal state tracking.
 - **Intellectual Property & Access Policy:** Proprietary closed-source research architecture. Software, hardware designs, and validation protocols are available exclusively for qualified OEM or clinical evaluation under a executed Mutual Non-Disclosure Agreement (contact@endorys.com).
 
 
@@ -16,3 +16,10 @@
 - Veterinary & Equine Sports Medicine
 - Food, Dairy & Bioprocessing QA
 - Sports Performance & Wearables
+
+- Subsea & Offshore Wind Monopiles
+- Nuclear Coolant Piping & Dry Casks
+- HVDC Bushings & Power Transformers
+- Semiconductor Cleanroom PFA Metrology
+- Additive Manufacturing (3D Print) QA
+- Civil Bridge Stay-Cables & Tendons
