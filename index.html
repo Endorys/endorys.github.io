@@ -226,6 +226,101 @@
       </div>
     </div>
   </footer>
+<section id="acoustic-simulator" style="max-width:1040px;margin:3.5rem auto;padding:2rem;background:linear-gradient(180deg,#0b1324 0%,#0f1a30 100%);border:1px solid rgba(56,189,248,0.28);border-radius:16px;color:#e2e8f0;font-family:inherit;">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.75rem;margin-bottom:1rem;">
+    <div>
+      <span style="display:inline-block;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:#38bdf8;font-weight:600;">Interactive Physics Sandbox (Protocol E001)</span>
+      <h2 style="margin:0.25rem 0 0;font-size:1.5rem;color:#f8fafc;">Curved-Surface &amp; Hand-Tremor Metrology Simulator</h2>
+    </div>
+    <span style="font-size:0.8rem;color:#94a3b8;">Adjust surface radius &amp; motion tremor to compare deterministic recovery</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-bottom:1.25rem;background:rgba(15,23,42,0.65);padding:1rem 1.25rem;border-radius:12px;border:1px solid rgba(148,163,184,0.16);">
+    <label style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
+      <span>Surface Radius of Curvature (R): <strong id="sim-r-val" style="color:#38bdf8;">25 mm</strong></span>
+      <input id="sim-r" type="range" min="15" max="150" value="25" style="accent-color:#38bdf8;cursor:pointer;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
+      <span>Micro-Tremor &amp; Air-Gap Perturbation: <strong id="sim-m-val" style="color:#38bdf8;">55%</strong></span>
+      <input id="sim-m" type="range" min="0" max="100" value="55" style="accent-color:#38bdf8;cursor:pointer;">
+    </label>
+  </div>
+  <canvas id="endorys-sim-canvas" width="980" height="270" style="width:100%;height:auto;border-radius:12px;background:#060b16;border:1px solid rgba(56,189,248,0.2);display:block;"></canvas>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:0.9rem;font-size:0.84rem;color:#94a3b8;">
+    <span><strong style="color:#f87171;">Left (Ungated Patch):</strong> Geometric phase defocus + air-gap attenuation drift</span>
+    <span><strong style="color:#34d399;">Right (Endorys Gated Array):</strong> Pre-reconstruction seating gate + curvature-force normalization</span>
+  </div>
+</section>
+<script>
+(function(){
+  const cv = document.getElementById('endorys-sim-canvas');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const rIn = document.getElementById('sim-r');
+  const mIn = document.getElementById('sim-m');
+  const rVal = document.getElementById('sim-r-val');
+  const mVal = document.getElementById('sim-m-val');
+  let t = 0;
+
+  function draw(){
+    const R = parseFloat(rIn.value);
+    const M = parseFloat(mIn.value) / 100.0;
+    rVal.textContent = R >= 145 ? 'Flat (>145 mm)' : R + ' mm';
+    mVal.textContent = Math.round(M * 100) + '%';
+
+    const W = cv.width, H = cv.height, mid = W / 2;
+    ctx.clearRect(0, 0, W, H);
+
+    // Grid lines
+    ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+    ctx.lineWidth = 1;
+    for(let y = 45; y < H; y += 45){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(mid,0); ctx.lineTo(mid,H); ctx.stroke();
+
+    const curvSeverity = Math.max(0, (150 - R) / 135);
+    const unGatedError = Math.min(94, Math.round(curvSeverity * 48 + M * 46));
+    const gatedError = Math.max(1.2, (1.2 + curvSeverity * 1.4 + M * 1.1)).toFixed(1);
+    const gateActive = M > 0.68;
+
+    // Left: Ungated Conventional Waveform
+    ctx.strokeStyle = '#f87171';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for(let x = 20; x < mid - 20; x++){
+      const nx = (x - 20) / (mid - 40);
+      const env = Math.exp(-Math.pow((nx - 0.45 - curvSeverity * 0.18 * Math.sin(t*2.1)), 2) / (0.012 + curvSeverity * 0.035));
+      const amp = (1 - 0.62 * M) * (1 - 0.45 * curvSeverity);
+      const jitter = M * 16 * Math.sin(nx * 35 + t * 9) + curvSeverity * 12 * Math.cos(nx * 19 - t * 4);
+      const y = H * 0.56 - env * amp * 85 * Math.sin(nx * 52 - t * 3) + jitter * env;
+      if(x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Right: Endorys Hardware-Gated Normalized Waveform
+    ctx.strokeStyle = gateActive ? '#fbbf24' : '#34d399';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for(let x = mid + 20; x < W - 20; x++){
+      const nx = (x - (mid + 20)) / (mid - 40);
+      const env = Math.exp(-Math.pow((nx - 0.45), 2) / 0.011);
+      const microRipple = (1 - env) * 1.2 * Math.sin(nx * 28 + t * 4);
+      const y = H * 0.56 - env * 86 * Math.sin(nx * 52 - t * 3) + microRipple;
+      if(x === mid + 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // HUD Readouts
+    ctx.font = '600 13px system-ui, sans-serif';
+    ctx.fillStyle = '#fca5a5';
+    ctx.fillText('UNGATED PATCH | Metrology Drift: +' + unGatedError + '%', 24, 28);
+    ctx.fillStyle = gateActive ? '#fcd34d' : '#6ee7b7';
+    ctx.fillText('ENDORYS GATED | Residual Error: ' + gatedError + '% (' + (gateActive ? 'PRI GATE: REJECTING TREMOR' : 'SEATED & NORMALIZED') + ')', mid + 24, 28);
+
+    t += 0.03;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
 </body>
 </html>
 
