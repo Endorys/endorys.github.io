@@ -129,8 +129,8 @@
     <section class="home-hero">
       <div class="shell hero-layout">
         <div class="hero-copy">
-          <span class="eyebrow">ULTRASOUND-LED TISSUE RESEARCH</span>
-          <h1>Ultrasound research for <em>repeatable tissue measurement.</em></h1>
+          <span class="eyebrow">CURVED-SURFACE ULTRASONIC METROLOGY</span>
+          <h1>Deterministic ultrasound metrology for <em>curved surfaces.</em></h1>
           <p class="hero-lead">Endorys is developing a research architecture for repeatable quantitative tissue measurements—spanning point-of-care soft-tissue screening, cylindrical EV battery cell inspection, aerospace composite NDT, and curved-surface metrology by unifying controlled acoustics, sensing geometry, and coupling verification.</p>
           <div class="hero-actions">
             <a class="button button-dark" href="technology.html">Explore the technology <span aria-hidden="true">→</span></a>
@@ -247,7 +247,12 @@
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-bottom:1.25rem;background:rgba(15,23,42,0.65);padding:1rem 1.25rem;border-radius:12px;border:1px solid rgba(148,163,184,0.16);">
     <label style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
-      <span>Surface Radius of Curvature (R): <strong id="sim-r-val" style="color:#38bdf8;">25 mm</strong></span>
+      <span><div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px 0;" aria-label="Target Geometry Presets">
+  <button type="button" onclick="var r=document.querySelector('input[type=range]');if(r){r.value=45;r.dispatchEvent(new Event('input'));}" style="padding:6px 12px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:12px;cursor:pointer;">Soft Tissue (R = 45 mm)</button>
+  <button type="button" onclick="var r=document.querySelector('input[type=range]');if(r){r.value=23;r.dispatchEvent(new Event('input'));}" style="padding:6px 12px;border-radius:6px;border:1px solid #0284c7;background:#0c4a6e;color:#f0f9ff;font-size:12px;cursor:pointer;">4680 EV Cell (R = 23 mm)</button>
+  <button type="button" onclick="var r=document.querySelector('input[type=range]');if(r){r.value=11;r.dispatchEvent(new Event('input'));}" style="padding:6px 12px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:12px;cursor:pointer;">21700 EV Cell (R = 10.5 mm)</button>
+</div>
+ <strong id="sim-r-val" style="color:#38bdf8;">25 mm</strong></span>
       <input id="sim-r" type="range" min="15" max="150" value="25" style="accent-color:#38bdf8;cursor:pointer;">
     </label>
     <label style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
@@ -348,6 +353,19 @@
       <h3 style="margin:0 0 0.4rem;color:#fbbf24;font-size:1.05rem;">Aerospace Composite NDT (CFRP)</h3>
       <p style="margin:0;font-size:0.88rem;color:#cbd5e1;line-height:1.5;">Dry-sealed vacuum-assisted pod array with real-time 3D link kinematics for curved fuselage skins and complex structural radii.</p>
     </div>
+<div style="margin-top:24px;padding:18px;border:1px solid #1e293b;border-radius:10px;background:#0f172a;color:#e2e8f0;">
+  <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#38bdf8;margin-bottom:10px;">Validation &amp; IP Execution Roadmap (TRL 2 &rarr; TRL 4)</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;font-size:13px;">
+    <div style="padding:10px;border-left:3px solid #22c55e;background:#1e293b;"><strong>01 &middot; Physics &amp; Spec (Done)</strong><br/><span style="color:#94a3b8;">2D FDTD Wave Lookup &amp; ESMI v0.1 Open Interface</span></div>
+    <div style="padding:10px;border-left:3px solid #22c55e;background:#1e293b;"><strong>02 &middot; Dual IP Moats (Done)</strong><br/><span style="color:#94a3b8;">IN 202641134091 A1 (Published &middot; Form 18A) &amp; IN 202641150337</span></div>
+    <div style="padding:10px;border-left:3px solid #eab308;background:#1e293b;"><strong>03 &middot; Bench Baseline (Active)</strong><br/><span style="color:#94a3b8;">Protocol E001 Dual-Beam Acoustic Reference Verification</span></div>
+    <div style="padding:10px;border-left:3px solid #38bdf8;background:#1e293b;"><strong>04 &middot; OEM Pilots &amp; PCT (2027)</strong><br/><span style="color:#94a3b8;">Evaluation Hardware Kits &amp; International PCT Filing</span></div>
+  </div>
+  <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+    <a href="mailto:contact@https://endorys.com" style="display:inline-block;padding:10px 18px;border-radius:6px;background:#0284c7;color:#ffffff;font-weight:600;text-decoration:none;font-size:14px;">Request OEM Evaluation &amp; MNDA Package &rarr;</a>
+    <span style="font-size:12px;color:#94a3b8;">Available for MedTech POCUS, EV Battery QA, and Aerospace NDT licensing partners.</span>
+  </div>
+</div>
   </div>
 </section>
 <footer class="footer">
@@ -378,6 +396,7 @@
   </footer>
 </body>
 </html>
+
 
 
 
