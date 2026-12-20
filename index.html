@@ -131,7 +131,7 @@
         <div class="hero-copy">
           <span class="eyebrow">CURVED-SURFACE ULTRASONIC METROLOGY</span>
           <h1>Deterministic ultrasound metrology for <em>curved surfaces.</em></h1>
-          <p class="hero-lead">Endorys is developing a research architecture for repeatable quantitative tissue measurements—spanning point-of-care soft-tissue screening, cylindrical EV battery cell inspection, aerospace composite NDT, and curved-surface metrology by unifying controlled acoustics, sensing geometry, and coupling verification.</p>
+          <p class="hero-lead">Endorys is developing a research architecture for repeatable quantitative acoustic measurements—spanning point-of-care soft-tissue screening, cylindrical EV battery cell inspection, aerospace composite NDT, and curved-surface metrology by unifying controlled acoustics, sensing geometry, and coupling verification.</p>
           <div class="hero-actions">
             <a class="button button-dark" href="technology.html">Explore the technology <span aria-hidden="true">→</span></a>
             <a class="text-link" href="research.html">See the validation plan <span aria-hidden="true">→</span></a>
@@ -253,7 +253,7 @@
   <button type="button" onclick="var r=document.querySelector('input[type=range]');if(r){r.value=11;r.dispatchEvent(new Event('input'));}" style="padding:6px 12px;border-radius:6px;border:1px solid #334155;background:#090E1A;color:#F8FAFC;border:1px solid rgba(148,163,184,0.22);box-shadow:0 12px 32px rgba(2,6,23,0.45);font-size:12px;cursor:pointer;">21700 EV Cell (R = 10.5 mm)</button>
 </div>
  <strong id="sim-r-val" style="color:#38bdf8;">25 mm</strong></span>
-      <input id="sim-r" type="range" min="15" max="150" value="25" style="accent-color:#38bdf8;cursor:pointer;">
+      <input id="sim-r" type="range" min="15" max="150" value="25" style="accent-color:#38bdf8;cursor:pointer;" min="10" max="60" step="0.5">
     </label>
     <label style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
       <span>Micro-Tremor &amp; Air-Gap Perturbation: <strong id="sim-m-val" style="color:#38bdf8;">55%</strong></span>
@@ -298,7 +298,7 @@
     if(!r) return;
     if(e.key === '1'){ r.value = 45; r.dispatchEvent(new Event('input')); }
     if(e.key === '2'){ r.value = 23; r.dispatchEvent(new Event('input')); }
-    if(e.key === '3'){ r.value = 11; r.dispatchEvent(new Event('input')); }
+    if(e.key === '3'){ r.value = 10.5; r.dispatchEvent(new Event('input')); }
   });
   setTimeout(updateEsmi, 150);
 })();
@@ -416,8 +416,8 @@
       <input id="roi-vol" type="range" min="5000" max="250000" step="5000" value="25000" style="width:100%;" />
     </div>
     <div style="padding:10px;border-radius:6px;background:#090E1A;border:1px solid rgba(16,185,129,0.3);font-family:monospace;font-size:12px;">
-      <div style="color:#94A3B8;">Est. R&amp;D + Reg Time Saved: <strong style="color:#10B981;">14&ndash;18 Months</strong></div>
-      <div style="color:#94A3B8;margin-top:4px;">Est. Annual Scrap / Re-Scan Value: <strong id="roi-savings" style="color:#10B981;">,000 / yr</strong></div>
+      <div style="color:#94A3B8;">Modeled R&amp;D + Reg Target: <strong style="color:#10B981;">14&ndash;18 Months</strong></div>
+      <div style="color:#94A3B8;margin-top:4px;">Modeled Scrap / Re-Scan Target: <strong id="roi-savings" style="color:#10B981;">,000 / yr</strong></div>
     </div>
   </div>
 </div>
@@ -445,7 +445,7 @@
             <img src="endorys-icon.png" alt="" width="30" height="30">
             <span>ENDORYS&trade;</span>
           </a>
-          <p>Engineering deeper tissue understanding.</p>
+          <p>Deterministic acoustic metrology across curved geometries.</p>
         </div>
         <nav aria-label="Footer navigation">
           <a href="overview.html">Venture overview</a>
@@ -458,7 +458,7 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Endorys (Udyam MSME: UDYAM-KR-03-0786660) &middot; Bengaluru, India &middot; 2 Active Indian Filings (IN 202641134091 A &amp; 202641150337)</span>
+        <span>&copy; 2026 Endorys (Udyam MSME: UDYAM-KR-03-0786660) &middot; Bengaluru, India &middot; Principal Investigator: Sadhu Shobab Bollipo &middot; 2 Active Indian Filings (IN 202641134091 A &amp; 202641150337)</span>
         <span>Research-stage programme. ENDORYS&trade; is a trademark of Sadhu Shobab Bollipo trading as Endorys. No clinical medical device is offered for sale.</span>
       </div>
     </div>
@@ -503,7 +503,7 @@
             <img src="endorys-icon.png" alt="" width="30" height="30">
             <span>ENDORYS&trade;</span>
           </a>
-          <p>Engineering deeper tissue understanding.</p>
+          <p>Deterministic acoustic metrology across curved geometries.</p>
         </div>
         <nav aria-label="Footer navigation">
           <a href="overview.html">Venture overview</a>
@@ -516,13 +516,14 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Endorys (Udyam MSME: UDYAM-KR-03-0786660) &middot; Bengaluru, India &middot; 2 Active Indian Filings (IN 202641134091 A &amp; 202641150337)</span>
+        <span>&copy; 2026 Endorys (Udyam MSME: UDYAM-KR-03-0786660) &middot; Bengaluru, India &middot; Principal Investigator: Sadhu Shobab Bollipo &middot; 2 Active Indian Filings (IN 202641134091 A &amp; 202641150337)</span>
         <span>Research-stage programme. ENDORYS&trade; is a trademark of Sadhu Shobab Bollipo trading as Endorys. No clinical medical device is offered for sale.</span>
       </div>
     </div>
   </footer>
 </body>
 </html>
+
 
 
 
