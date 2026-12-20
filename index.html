@@ -257,7 +257,7 @@
     </label>
     <label style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
       <span>Micro-Tremor &amp; Air-Gap Perturbation: <strong id="sim-m-val" style="color:#38bdf8;">55%</strong></span>
-      <input id="sim-m" type="range" min="0" max="100" value="55" style="accent-color:#38bdf8;cursor:pointer;">
+      <input id="sim-m" type="range" min="0" max="100" value="30" style="accent-color:#38bdf8;cursor:pointer;">
     </label>
   </div>
   <canvas id="endorys-sim-canvas" width="980" height="270" style="width:100%;height:auto;border-radius:12px;background:#060b16;border:1px solid rgba(56,189,248,0.2);display:block;"></canvas>
@@ -268,6 +268,7 @@
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
     <span style="color:#38BDF8;font-weight:700;">LIVE ESMI v0.1 TELEMETRY STREAM (ZERO-TRUST EDGE GATE)</span>
     <span style="color:#94A3B8;font-size:11px;">Press keys [1] Tissue &middot; [2] 4680 Cell &middot; [3] 21700 Cell</span>
+    <button type="button" onclick="(function(b){if(b.dataset.run)return;b.dataset.run=1;var s=document.querySelectorAll('input[type=range]')[1];if(!s)return;var seq=[30,45,72,85,68,38,25];var i=0;b.textContent='Running Pulse...';var iv=setInterval(function(){s.value=seq[i];s.dispatchEvent(new Event('input'));i++;if(i>=seq.length){clearInterval(iv);b.textContent='&#9654; Simulate Slip Event';delete b.dataset.run;}},550);})(this)" style="padding:3px 9px;border-radius:4px;border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.18);color:#10B981;font-family:monospace;font-size:11px;cursor:pointer;">&#9654; Simulate Slip Event</button>
     <button type="button" onclick="var t=document.getElementById('esmi-json-out');if(t&&navigator.clipboard){navigator.clipboard.writeText(t.textContent);this.textContent='Copied!';var b=this;setTimeout(function(){b.textContent='Copy JSON';},1500);}" style="padding:3px 9px;border-radius:4px;border:1px solid rgba(56,189,248,0.4);background:rgba(2,132,199,0.2);color:#38BDF8;font-family:monospace;font-size:11px;cursor:pointer;">Copy JSON</button>
   </div>
   <pre id="esmi-json-out" style="margin:0;white-space:pre-wrap;color:#10B981;line-height:1.45;"></pre>
@@ -523,6 +524,7 @@
   </footer>
 </body>
 </html>
+
 
 
 
