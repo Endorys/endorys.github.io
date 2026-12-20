@@ -263,7 +263,45 @@
   <canvas id="endorys-sim-canvas" width="980" height="270" style="width:100%;height:auto;border-radius:12px;background:#060b16;border:1px solid rgba(56,189,248,0.2);display:block;"></canvas>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:0.9rem;font-size:0.84rem;color:#94a3b8;">
     <span><strong style="color:#f87171;">Left (Ungated Patch):</strong> Geometric phase defocus + air-gap attenuation drift</span>
-    <span><strong style="color:#34d399;">Right (Endorys Gated Array):</strong> Pre-reconstruction seating gate + curvature-force normalization</span>
+    <span><strong style="color:#34d399;">Right (Endorys Gated Array):</strong> Pre-reconstruction seating gate + curvature-force normalization
+<div id="esmi-live-stream" style="margin-top:16px;padding:14px;border-radius:8px;background:#05080F;border:1px solid rgba(56,189,248,0.28);font-family:monospace;font-size:12px;color:#E2E8F0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+    <span style="color:#38BDF8;font-weight:700;">LIVE ESMI v0.1 TELEMETRY STREAM (ZERO-TRUST EDGE GATE)</span>
+    <span style="color:#94A3B8;font-size:11px;">Press keys [1] Tissue &middot; [2] 4680 Cell &middot; [3] 21700 Cell</span>
+  </div>
+  <pre id="esmi-json-out" style="margin:0;white-space:pre-wrap;color:#10B981;line-height:1.45;"></pre>
+</div>
+<script>
+(function(){
+  function updateEsmi(){
+    var sliders = document.querySelectorAll('#acoustic-simulator input[type=range], input[type=range]');
+    var r = sliders[0] ? parseFloat(sliders[0].value) : 25;
+    var p = sliders[1] ? parseFloat(sliders[1].value) : 55;
+    var cqi = Math.max(0.12, Math.min(0.99, (0.96 - (p * 0.0062) - (Math.max(0, 30 - r) * 0.004)))).toFixed(2);
+    var accepted = parseFloat(cqi) >= 0.62;
+    var payload = {
+      esmi_spec: "0.1",
+      target_radius_mm: r,
+      perturbation_pct: p,
+      cqi_index: parseFloat(cqi),
+      edge_gate_decision: accepted ? "ACCEPT_PRI_FOR_RECONSTRUCTION" : "REJECT_AIR_GAP_OR_TREMOR_DRIFT",
+      ip_notice: "Protected under IN 202641134091 A1 & IN 202641150337 (Synthetic E001 Model)"
+    };
+    var el = document.getElementById('esmi-json-out');
+    if(el){ el.textContent = JSON.stringify(payload, null, 2); el.style.color = accepted ? '#10B981' : '#F59E0B'; }
+  }
+  document.addEventListener('input', function(e){ if(e.target && e.target.type === 'range') updateEsmi(); });
+  document.addEventListener('keydown', function(e){
+    if(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    var r = document.querySelector('input[type=range]');
+    if(!r) return;
+    if(e.key === '1'){ r.value = 45; r.dispatchEvent(new Event('input')); }
+    if(e.key === '2'){ r.value = 23; r.dispatchEvent(new Event('input')); }
+    if(e.key === '3'){ r.value = 11; r.dispatchEvent(new Event('input')); }
+  });
+  setTimeout(updateEsmi, 150);
+})();
+</script></span>
   </div>
 </section>
 <script>
@@ -361,7 +399,95 @@
     <div style="padding:10px;border:1px solid rgba(245,158,11,0.28);border-left:3px solid #F59E0B;border-radius:6px;background:#111827;"><strong>03 &middot; Bench Baseline (Active)</strong><br/><span style="color:#94a3b8;">Protocol E001 Dual-Beam Acoustic Reference Verification</span></div>
     <div style="padding:10px;border:1px solid rgba(56,189,248,0.28);border-left:3px solid #38BDF8;border-radius:6px;background:#111827;"><strong>04 &middot; OEM Pilots &amp; PCT (2027)</strong><br/><span style="color:#94a3b8;">Evaluation Hardware Kits &amp; International PCT Filing</span></div>
   </div>
-  <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+  <div id="oem-roi-estimator" style="margin-top:16px;padding:16px;border-radius:8px;background:#111827;border:1px solid rgba(56,189,248,0.25);">
+  <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#38BDF8;margin-bottom:8px;font-family:monospace;">Interactive OEM Build vs. License ROI Estimator</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:center;">
+    <div>
+      <label style="display:block;font-size:12px;color:#CBD5E1;margin-bottom:4px;">Target OEM Vertical</label>
+      <select id="roi-vertical" style="width:100%;padding:7px;border-radius:6px;background:#090E1A;color:#F8FAFC;border:1px solid rgba(148,163,184,0.3);font-size:13px;">
+        <option value="medtech">MedTech Point-of-Care Ultrasound (POCUS)</option>
+        <option value="ev">EV Cylindrical Cell QA (21700 / 4680)</option>
+        <option value="aero">Aerospace Composite NDT (CFRP)</option>
+      </select>
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;color:#CBD5E1;margin-bottom:4px;">Annual Target Unit / Line Volume: <strong id="roi-vol-label" style="color:#38BDF8;">25,000</strong></label>
+      <input id="roi-vol" type="range" min="5000" max="250000" step="5000" value="25000" style="width:100%;" />
+    </div>
+    <div style="padding:10px;border-radius:6px;background:#090E1A;border:1px solid rgba(16,185,129,0.3);font-family:monospace;font-size:12px;">
+      <div style="color:#94A3B8;">Est. R&amp;D + Reg Time Saved: <strong style="color:#10B981;">14&ndash;18 Months</strong></div>
+      <div style="color:#94A3B8;margin-top:4px;">Est. Annual Scrap / Re-Scan Value: <strong id="roi-savings" style="color:#10B981;">,000 / yr</strong></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function calcRoi(){
+    var vEl = document.getElementById('roi-vertical');
+    var sEl = document.getElementById('roi-vol');
+    if(!vEl || !sEl) return;
+    var vol = parseInt(sEl.value, 10);
+    var mult = vEl.value === 'medtech' ? 15 : (vEl.value === 'ev' ? 12 : 22);
+    var savings = (vol * mult).toLocaleString('en-US');
+    document.getElementById('roi-vol-label').textContent = vol.toLocaleString('en-US');
+    document.getElementById('roi-savings').textContent = '" style="display:inline-block;padding:10px 18px;border-radius:6px;background:linear-gradient(135deg,#0284C7,#10B981);color:#FFFFFF;border:1px solid rgba(255,255,255,0.18);font-weight:600;text-decoration:none;font-size:14px;">Request OEM Evaluation &amp; MNDA Package &rarr;</a>
+    <span style="font-size:12px;color:#94a3b8;">Available for MedTech POCUS, EV Battery QA, and Aerospace NDT licensing partners.</span>
+  </div>
+</div>
+  </div>
+</section>
+<footer class="footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="index.html">
+            <img src="endorys-icon.png" alt="" width="30" height="30">
+            <span>ENDORYS&trade;</span>
+          </a>
+          <p>Engineering deeper tissue understanding.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="overview.html">Venture overview</a>
+          <a href="research-library.html">Research library</a>
+          <a href="check.html">CQI Simulator</a>
+          <a href="https://doi.org/10.5281/zenodo.24555614" target="_blank" rel="noopener">Zenodo Benchmark (DOI) <span aria-hidden="true">&#8599;</span></a>
+          <a href="contact.html" target="_blank" rel="noopener">Proprietary Research &amp; NDA <span aria-hidden="true">&#8599;</span></a>
+          <a href="https://www.linkedin.com/company/endorys/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+          <a href="LICENSE.md" target="_blank" rel="noopener">Rights &amp; licensing <span aria-hidden="true">&#8599;</span></a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Endorys (Udyam MSME: UDYAM-KR-03-0786660) &middot; Bengaluru, India &middot; 2 Active Indian Filings (IN 202641134091 A &amp; 202641150337)</span>
+        <span>Research-stage programme. ENDORYS&trade; is a trademark of Sadhu Shobab Bollipo trading as Endorys. No clinical medical device is offered for sale.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+ + savings + ' / yr';
+    var cta = document.querySelector('a[href^="mailto:contact@endorys.com"]');
+    if(cta){
+      var subj = encodeURIComponent('OEM Evaluation & MNDA Request (' + vEl.options[vEl.selectedIndex].text + ' - ' + vol.toLocaleString('en-US') + ' units/yr)');
+      cta.href = 'mailto:contact@https://endorys.com' + subj;
+    }
+  }
+  document.addEventListener('change', function(e){ if(e.target && e.target.id === 'roi-vertical') calcRoi(); });
+  document.addEventListener('input', function(e){ if(e.target && e.target.id === 'roi-vol') calcRoi(); });
+  setTimeout(calcRoi, 150);
+})();
+</script>
+<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
     <a href="mailto:contact@endorys.com" style="display:inline-block;padding:10px 18px;border-radius:6px;background:linear-gradient(135deg,#0284C7,#10B981);color:#FFFFFF;border:1px solid rgba(255,255,255,0.18);font-weight:600;text-decoration:none;font-size:14px;">Request OEM Evaluation &amp; MNDA Package &rarr;</a>
     <span style="font-size:12px;color:#94a3b8;">Available for MedTech POCUS, EV Battery QA, and Aerospace NDT licensing partners.</span>
   </div>
@@ -396,6 +522,7 @@
   </footer>
 </body>
 </html>
+
 
 
 
