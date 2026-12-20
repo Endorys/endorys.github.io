@@ -479,7 +479,7 @@
     var cta = document.querySelector('a[href^="mailto:contact@endorys.com"]');
     if(cta){
       var subj = encodeURIComponent('OEM Evaluation & MNDA Request (' + vEl.options[vEl.selectedIndex].text + ' - ' + vol.toLocaleString('en-US') + ' units/yr)');
-      cta.href = 'mailto:contact@https://endorys.com' + subj;
+      cta.href = 'mailto:contact@endorys.com' + subj;
     }
   }
   document.addEventListener('change', function(e){ if(e.target && e.target.id === 'roi-vertical') calcRoi(); });
@@ -522,6 +522,7 @@
   </footer>
 </body>
 </html>
+
 
 
 
