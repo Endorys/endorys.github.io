@@ -126,7 +126,258 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- TRL Roadmap covered on overview.html -->
+    <section class="home-hero">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <span class="eyebrow">CURVED-SURFACE ULTRASONIC METROLOGY</span>
+          <h1>Deterministic ultrasound metrology for <em>curved surfaces.</em></h1>
+          <p class="hero-lead">Endorys is developing a research architecture for repeatable quantitative acoustic measurements—spanning point-of-care soft-tissue screening, cylindrical EV battery cell inspection, aerospace composite NDT, and curved-surface metrology by unifying controlled acoustics, sensing geometry, and coupling verification.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="technology.html">Explore the technology <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="research.html">See the validation plan <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="stage-note">
+            <span class="status-dot" aria-hidden="true"></span>Pre-prototype research · Physical validation planned · 2 Active Indian Filings (IN 202641134091 A1 &amp; 202641150337)
+          </p>
+        </div>
+        <figure class="hero-figure">
+          <img src="platform-architecture.svg" alt="Illustrated research architecture connecting a conformal sensing interface to external analysis" width="680" height="510" fetchpriority="high">
+          <figcaption>Concept illustration—not a prototype or measured output.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="platform-section shell" aria-labelledby="challenge-heading">
+      <div class="section-heading">
+        <span class="eyebrow">THE MEASUREMENT CHALLENGE</span>
+        <h2 id="challenge-heading">Why repeatability fails<br>on curved surfaces.</h2>
+        <a class="text-link" href="research-library.html">Read the technical rationale <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="component-row">
+        <article>
+          <span class="number">01</span>
+          <h3>Coupling drift</h3>
+          <p>Air pockets and uneven couplant thickness across curved anatomy distort signal amplitude and reduce repeatability across refits.</p>
+        </article>
+        <article>
+          <span class="number">02</span>
+          <h3>Geometry uncertainty</h3>
+          <p>Flexible arrays deform when placed against curved surfaces, shifting element coordinates and corrupting time-of-flight reconstruction.</p>
+        </article>
+        <article>
+          <span class="number">03</span>
+          <h3>Unflagged path artifacts</h3>
+          <p>Conventional acquisition pipelines reconstruct poorly coupled or geometrically ambiguous paths alongside valid waveforms.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="platform-section shell" aria-labelledby="platform-heading">
+      <div class="section-heading">
+        <span class="eyebrow">THE PLATFORM CONCEPT</span>
+        <h2 id="platform-heading">One architecture.<br>Three connected layers.</h2>
+        <a class="text-link" href="technology.html">Explore the architecture <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="component-row">
+        <article>
+          <span class="number">01</span>
+          <h3>Endorys Matrix</h3>
+          <p>A proposed conformal sensing interface that accounts for contact quality, assisted coupling and sensor geometry.</p>
+        </article>
+        <article>
+          <span class="number">02</span>
+          <h3>Controlled acquisition</h3>
+          <p>Sequential acoustic excitation and response capture, supported by path qualification and traceable acquisition metadata.</p>
+        </article>
+        <article>
+          <span class="number">03</span>
+          <h3>Endorys Insight</h3>
+          <p>Signal analysis and sound-speed reconstruction research, with explicit calibration requirements and uncertainty bounds.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="research-feature">
+      <div class="shell feature-layout">
+        <div>
+          <span class="eyebrow">CURRENT DEVELOPMENT STAGE</span>
+          <h2>Establish the reference.<br>Then evaluate the platform.</h2>
+          <p>The Acoustic Reference Test (E001) is designed to establish a reproducible, non-biological acoustic reference before evaluating the proposed sensing interface. The protocol and synthetic analysis examples are available for independent review.</p>
+          <p><a href="https://github.com/Endorys/platform" target="_blank" rel="noopener">Open Verification Suite & ESMI v0.1 Schema (GitHub CI Verified) &#8599;</a> &middot; <a href="check.html">Launch Interactive CQI Simulator &rarr;</a></p>
+          <p>
+            <a class="text-link" href="research.html#patent-filing">2 Active Indian Filings · IN 202641134091 A1 &amp; IN 202641150337 <span aria-hidden="true">→</span></a>
+          </p>
+          <a class="text-link" href="research.html">Review the evidence &amp; roadmap <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="milestone-panel">
+          <span class="tag">E001 · PHANTOM BASELINE</span>
+          <h3>Acoustic Reference<br>Test</h3>
+          <ol>
+            <li><span>01</span>Review controls and acceptance criteria</li>
+            <li><span>02</span>Establish the acoustic reference</li>
+            <li><span>03</span>Report repeatability &amp; uncertainty</li>
+          </ol>
+          <p>Physical validation has not yet been demonstrated.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="shell cta-inner">
+        <div>
+          <span class="eyebrow">RESEARCH &amp; LAB COLLABORATION</span>
+          <h2>Help review the acoustic test protocol.</h2>
+          <p>We invite ultrasound researchers, acoustic metrology labs, and phantom testing partners in Bengaluru and beyond to review Protocol E001, coupling controls, and geometry uncertainty criteria.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="contact.html">Discuss a collaboration <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="overview.html" style="color: inherit;">View venture overview <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+ <section id="acoustic-simulator" style="max-width:1040px;margin:3.5rem auto;padding:2rem;background:linear-gradient(180deg,#0b1324 0%,#0f1a30 100%);border:1px solid rgba(56,189,248,0.28);border-radius:16px;color:#e2e8f0;font-family:inherit;;background:#090E1A;color:#F8FAFC;border-top:1px solid rgba(148,163,184,0.18);border-bottom:1px solid rgba(148,163,184,0.18);">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.75rem;margin-bottom:1rem;">
+    <div>
+      <span style="display:inline-block;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:#38bdf8;font-weight:600;">Interactive Physics Sandbox (Protocol E001)</span>
+      <h2 style="margin:0.25rem 0 0;font-size:1.5rem;color:#f8fafc;">Curved-Surface &amp; Hand-Tremor Metrology Simulator</h2>
+    </div>
+    <span style="font-size:0.8rem;color:#94a3b8;">Adjust surface radius &amp; motion tremor to compare deterministic recovery &middot; Conceptual Sensitivity Model (Synthetic Physics Simulation · Awaiting Bench Data) · R = 10.5 mm to 60 mm</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-bottom:1.25rem;background:rgba(15,23,42,0.65);padding:1rem 1.25rem;border-radius:12px;border:1px solid rgba(148,163,184,0.16);">
+    <label style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
+      <span><div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px 0;" aria-label="Target Geometry Presets">
+  <button type="button" onclick="var r=document.querySelector('input[type=range]');if(r){r.value=45;r.dispatchEvent(new Event('input'));}" style="padding:6px 12px;border-radius:6px;border:1px solid #334155;background:#090E1A;color:#F8FAFC;border:1px solid rgba(148,163,184,0.22);box-shadow:0 12px 32px rgba(2,6,23,0.45);font-size:12px;cursor:pointer;">Soft Tissue (R = 45 mm)</button>
+  <button type="button" onclick="var r=document.querySelector('input[type=range]');if(r){r.value=23;r.dispatchEvent(new Event('input'));}" style="padding:6px 12px;border-radius:6px;border:1px solid #38BDF8;background:rgba(2,132,199,0.22);color:#38BDF8;font-family:monospace;font-size:12px;cursor:pointer;">4680 EV Cell (R = 23 mm)</button>
+  <button type="button" onclick="var r=document.querySelector('input[type=range]');if(r){r.value=11;r.dispatchEvent(new Event('input'));}" style="padding:6px 12px;border-radius:6px;border:1px solid #334155;background:#090E1A;color:#F8FAFC;border:1px solid rgba(148,163,184,0.22);box-shadow:0 12px 32px rgba(2,6,23,0.45);font-size:12px;cursor:pointer;">21700 EV Cell (R = 10.5 mm)</button>
+</div>
+ <strong id="sim-r-val" style="color:#38bdf8;">25 mm</strong></span>
+      <input id="sim-r" type="range" min="15" max="150" value="25" style="accent-color:#38bdf8;cursor:pointer;" min="10" max="60" step="0.5">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
+      <span>Micro-Tremor &amp; Air-Gap Perturbation: <strong id="sim-m-val" style="color:#38bdf8;">55%</strong></span>
+      <input id="sim-m" type="range" min="0" max="100" value="30" style="accent-color:#38bdf8;cursor:pointer;">
+    </label>
+  </div>
+  <canvas id="endorys-sim-canvas" width="980" height="270" style="width:100%;height:auto;border-radius:12px;background:#060b16;border:1px solid rgba(56,189,248,0.2);display:block;"></canvas>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:0.9rem;font-size:0.84rem;color:#94a3b8;">
+    <span><strong style="color:#f87171;">Left (Ungated Patch):</strong> Geometric phase defocus + air-gap attenuation drift</span>
+    <span><strong style="color:#34d399;">Right (Endorys Gated Array):</strong> Pre-reconstruction seating gate + curvature-force normalization
+<div id="esmi-live-stream" style="margin-top:16px;padding:14px;border-radius:8px;background:#05080F;border:1px solid rgba(56,189,248,0.28);font-family:monospace;font-size:12px;color:#E2E8F0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+    <span style="color:#38BDF8;font-weight:700;">LIVE ESMI v0.1 TELEMETRY STREAM (ZERO-TRUST EDGE GATE)</span>
+    <span style="color:#94A3B8;font-size:11px;">Press keys [1] Tissue &middot; [2] 4680 Cell &middot; [3] 21700 Cell</span>
+    <button type="button" onclick="(function(b){if(b.dataset.run)return;b.dataset.run=1;var s=document.querySelectorAll('input[type=range]')[1];if(!s)return;var seq=[30,45,72,85,68,38,25];var i=0;b.textContent='Running Pulse...';var iv=setInterval(function(){s.value=seq[i];s.dispatchEvent(new Event('input'));i++;if(i>=seq.length){clearInterval(iv);b.textContent='&#9654; Simulate Slip Event';delete b.dataset.run;}},550);})(this)" style="padding:3px 9px;border-radius:4px;border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.18);color:#10B981;font-family:monospace;font-size:11px;cursor:pointer;">&#9654; Simulate Slip Event</button>
+    <button type="button" onclick="var t=document.getElementById('esmi-json-out');if(t&&navigator.clipboard){navigator.clipboard.writeText(t.textContent);this.textContent='Copied!';var b=this;setTimeout(function(){b.textContent='Copy JSON';},1500);}" style="padding:3px 9px;border-radius:4px;border:1px solid rgba(56,189,248,0.4);background:rgba(2,132,199,0.2);color:#38BDF8;font-family:monospace;font-size:11px;cursor:pointer;">Copy JSON</button>
+  </div>
+  <pre id="esmi-json-out" style="margin:0;white-space:pre-wrap;color:#10B981;line-height:1.45;"></pre>
+</div>
+<script>
+(function(){
+  function updateEsmi(){
+    var sliders = document.querySelectorAll('#acoustic-simulator input[type=range], input[type=range]');
+    var r = sliders[0] ? parseFloat(sliders[0].value) : 25;
+    var p = sliders[1] ? parseFloat(sliders[1].value) : 55;
+    var cqi = Math.max(0.12, Math.min(0.99, (0.96 - (p * 0.0062) - (Math.max(0, 30 - r) * 0.004)))).toFixed(2);
+    var accepted = parseFloat(cqi) >= 0.62;
+    var payload = {
+      esmi_spec: "0.1",
+      target_radius_mm: r,
+      perturbation_pct: p,
+      cqi_index: parseFloat(cqi),
+      edge_gate_decision: accepted ? "ACCEPT_PRI_FOR_RECONSTRUCTION" : "REJECT_AIR_GAP_OR_TREMOR_DRIFT",
+      ip_notice: "Protected under IN 202641134091 A1 & IN 202641150337 (Synthetic E001 Model)"
+    };
+    var el = document.getElementById('esmi-json-out');
+    if(el){ el.textContent = JSON.stringify(payload, null, 2); el.style.color = accepted ? '#10B981' : '#F59E0B'; }
+  }
+  document.addEventListener('input', function(e){ if(e.target && e.target.type === 'range') updateEsmi(); });
+  document.addEventListener('keydown', function(e){
+    if(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    var r = document.querySelector('input[type=range]');
+    if(!r) return;
+    if(e.key === '1'){ r.value = 45; r.dispatchEvent(new Event('input')); }
+    if(e.key === '2'){ r.value = 23; r.dispatchEvent(new Event('input')); }
+    if(e.key === '3'){ r.value = 10.5; r.dispatchEvent(new Event('input')); }
+  });
+  setTimeout(updateEsmi, 150);
+})();
+</script></span>
+  </div>
+</section>
+<script>
+(function(){
+  const cv = document.getElementById('endorys-sim-canvas');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const rIn = document.getElementById('sim-r');
+  const mIn = document.getElementById('sim-m');
+  const rVal = document.getElementById('sim-r-val');
+  const mVal = document.getElementById('sim-m-val');
+  let t = 0;
+
+  function draw(){
+    const R = parseFloat(rIn.value);
+    const M = parseFloat(mIn.value) / 100.0;
+    rVal.textContent = R >= 145 ? 'Flat (>145 mm)' : R + ' mm';
+    mVal.textContent = Math.round(M * 100) + '%';
+
+    const W = cv.width, H = cv.height, mid = W / 2;
+    ctx.clearRect(0, 0, W, H);
+
+    // Grid lines
+    ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+    ctx.lineWidth = 1;
+    for(let y = 45; y < H; y += 45){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(mid,0); ctx.lineTo(mid,H); ctx.stroke();
+
+    const curvSeverity = Math.max(0, (150 - R) / 135);
+    const unGatedError = Math.min(94, Math.round(curvSeverity * 48 + M * 46));
+    const gatedError = Math.max(1.2, (1.2 + curvSeverity * 1.4 + M * 1.1)).toFixed(1);
+    const gateActive = M > 0.68;
+
+    // Left: Ungated Conventional Waveform
+    ctx.strokeStyle = '#f87171';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for(let x = 20; x < mid - 20; x++){
+      const nx = (x - 20) / (mid - 40);
+      const env = Math.exp(-Math.pow((nx - 0.45 - curvSeverity * 0.18 * Math.sin(t*2.1)), 2) / (0.012 + curvSeverity * 0.035));
+      const amp = (1 - 0.62 * M) * (1 - 0.45 * curvSeverity);
+      const jitter = M * 16 * Math.sin(nx * 35 + t * 9) + curvSeverity * 12 * Math.cos(nx * 19 - t * 4);
+      const y = H * 0.56 - env * amp * 85 * Math.sin(nx * 52 - t * 3) + jitter * env;
+      if(x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Right: Endorys Hardware-Gated Normalized Waveform
+    ctx.strokeStyle = gateActive ? '#fbbf24' : '#34d399';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for(let x = mid + 20; x < W - 20; x++){
+      const nx = (x - (mid + 20)) / (mid - 40);
+      const env = Math.exp(-Math.pow((nx - 0.45), 2) / 0.011);
+      const microRipple = (1 - env) * 1.2 * Math.sin(nx * 28 + t * 4);
+      const y = H * 0.56 - env * 86 * Math.sin(nx * 52 - t * 3) + microRipple;
+      if(x === mid + 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // HUD Readouts
+    ctx.font = '600 13px system-ui, sans-serif';
+    ctx.fillStyle = '#fca5a5';
+    ctx.fillText('UNGATED PATCH | Metrology Drift: +' + unGatedError + '%', 24, 28);
+    ctx.fillStyle = gateActive ? '#fcd34d' : '#6ee7b7';
+    ctx.fillText('ENDORYS GATED | Residual Error: ' + gatedError + '% (' + (gateActive ? 'PRI GATE: REJECTING TREMOR' : 'SEATED & NORMALIZED') + ')', mid + 24, 28);
+
+    t += 0.03;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+<!-- TRL Roadmap covered on overview.html -->
 <footer class="footer">
     <div class="shell">
       <div class="footer-top">
