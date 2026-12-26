@@ -265,14 +265,7 @@
     <span><strong style="color:#f87171;">Left (Ungated Patch):</strong> Geometric phase defocus + air-gap attenuation drift</span>
     <span><strong style="color:#34d399;">Right (Endorys Gated Array):</strong> Pre-reconstruction seating gate + curvature-force normalization
 <div id="esmi-live-stream" style="margin-top:16px;padding:14px;border-radius:8px;background:#05080F;border:1px solid rgba(56,189,248,0.28);font-family:monospace;font-size:12px;color:#E2E8F0;">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
-    <span style="color:#38BDF8;font-weight:700;">LIVE ESMI v0.1 TELEMETRY STREAM (ZERO-TRUST EDGE GATE)</span>
-    <span style="color:#94A3B8;font-size:11px;">Press keys [1] Tissue &middot; [2] 4680 Cell &middot; [3] 21700 Cell</span>
-    <button type="button" onclick="(function(b){if(b.dataset.run)return;b.dataset.run=1;var s=document.querySelectorAll('input[type=range]')[1];if(!s)return;var seq=[30,45,72,85,68,38,25];var i=0;b.textContent='Running Pulse...';var iv=setInterval(function(){s.value=seq[i];s.dispatchEvent(new Event('input'));i++;if(i>=seq.length){clearInterval(iv);b.textContent='&#9654; Simulate Slip Event';delete b.dataset.run;}},550);})(this)" style="padding:3px 9px;border-radius:4px;border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.18);color:#10B981;font-family:monospace;font-size:11px;cursor:pointer;">&#9654; Simulate Slip Event</button>
-    <button type="button" onclick="var t=document.getElementById('esmi-json-out');if(t&&navigator.clipboard){navigator.clipboard.writeText(t.textContent);this.textContent='Copied!';var b=this;setTimeout(function(){b.textContent='Copy JSON';},1500);}" style="padding:3px 9px;border-radius:4px;border:1px solid rgba(56,189,248,0.4);background:rgba(2,132,199,0.2);color:#38BDF8;font-family:monospace;font-size:11px;cursor:pointer;">Copy JSON</button>
-  </div>
-  <pre id="esmi-json-out" style="margin:0;white-space:pre-wrap;color:#10B981;line-height:1.45;"></pre>
-</div>
+  <!-- ESMI JSON console moved to technology.html -->
 <script>
 (function(){
   function updateEsmi(){
@@ -417,18 +410,7 @@
 
 
 
- + savings + ' / yr';
-    var cta = document.querySelector('a[href^="mailto:contact@endorys.com"]');
-    if(cta){
-      var subj = encodeURIComponent('OEM Evaluation & MNDA Request (' + vEl.options[vEl.selectedIndex].text + ' - ' + vol.toLocaleString('en-US') + ' units/yr)');
-      cta.href = 'mailto:contact@endorys.com' + subj;
-    }
-  }
-  document.addEventListener('change', function(e){ if(e.target && e.target.id === 'roi-vertical') calcRoi(); });
-  document.addEventListener('input', function(e){ if(e.target && e.target.id === 'roi-vol') calcRoi(); });
-  setTimeout(calcRoi, 150);
-})();
-</script>
+ 
 <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
     <a href="mailto:contact@endorys.com" style="display:inline-block;padding:10px 18px;border-radius:6px;background:linear-gradient(135deg,#0284C7,#10B981);color:#FFFFFF;border:1px solid rgba(255,255,255,0.18);font-weight:600;text-decoration:none;font-size:14px;">Request OEM Evaluation &amp; MNDA Package &rarr;</a>
     <span style="font-size:12px;color:#94a3b8;">Designed for MedTech POCUS, EV Battery QA, Aerospace NDT, and Autonomous Robotic Inspection licensing partners.</span>
@@ -464,6 +446,7 @@
   </footer>
 </body>
 </html>
+
 
 
 
